@@ -1,0 +1,213 @@
+/* Todos os estilos ficam limitados a esta página (CSS Module) */
+.page,
+.page * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.page {
+  background-color: #111;
+  color: #ffffff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ---------- Barra de navegação ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+}
+
+.navLeft,
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -1px;
+  text-decoration: none;
+  color: #fff;
+}
+
+.logo span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #facc15;
+}
+
+.searchBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.searchBtn:hover {
+  opacity: 0.85;
+}
+
+.dropdown {
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.avatarWrapper {
+  position: relative;
+  width: 38px;
+  height: 38px;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #1f2937;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: #ef4444;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Hero / Carrossel ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-color: #1f2937;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  display: flex;
+  align-items: center;
+  padding: 0 7%;
+}
+
+.slideActive {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* Camada escura para dar leitura ao texto */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.15) 100%);
+  z-index: -1;
+}
+
+.heroContent {
+  max-width: 650px;
+  margin-top: 40px;
+}
+
+.heroContent h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.heroContent p {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+  color: #f3f4f6;
+  margin-bottom: 32px;
+  font-weight: 400;
+}
+
+.ctaBtn {
+  display: inline-block;
+  background-color: #facc15;
+  color: #111827;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 16px 38px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.ctaBtn:hover {
+  background-color: #eab308;
+  transform: translateY(-2px);
+}
+
+.navArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 2.5rem;
+  cursor: pointer;
+  padding: 15px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.navArrow:hover {
+  color: #facc15;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.arrowLeft { left: 15px; }
+.arrowRight { right: 15px; }
+
+@media (max-width: 768px) {
+  .slide { padding: 0 10%; }
+  .navbar { padding: 15px 5%; }
+  .searchBtn span { display: none; }
+}
