@@ -1,34 +1,34 @@
 import { FaqItem, TransparencyItem } from './types';
 
 export const NEEDS_LIST = [
-  { icon: '🍲', text: 'Alimentação: cestas básicas e refeições para crianças em situação de vulnerabilidade' },
-  { icon: '🏠', text: 'Apoio a orfanatos e centros de acolhimento: abrigo, cuidados e despesas do dia a dia' },
-  { icon: '🩺', text: 'Saúde e higiene: medicamentos, consultas, sabão e material de higiene' },
-  { icon: '🎁', text: 'Natal: brinquedos, roupa e material escolar para que nenhuma criança fique sem presente' },
+  { icon: 'soup', text: 'Alimentação: cestas básicas e refeições para crianças em situação de vulnerabilidade' },
+  { icon: 'home', text: 'Apoio a orfanatos e centros de acolhimento: abrigo, cuidados e despesas do dia a dia' },
+  { icon: 'health', text: 'Saúde e higiene: medicamentos, consultas, sabão e material de higiene' },
+  { icon: 'gift', text: 'Natal: brinquedos, roupa e material escolar para que nenhuma criança fique sem presente' },
 ];
 
 export const TRANSPARENCY_ITEMS: TransparencyItem[] = [
   {
     id: 't-1',
-    icon: '✅',
+    icon: 'verified',
     title: 'Orfanatos verificados',
     text: 'Só recebem doações instituições cujo cadastro foi analisado e aprovado antes.',
   },
   {
     id: 't-2',
-    icon: '👧',
+    icon: 'child',
     title: '100% para crianças',
     text: 'Cada doação tem um objetivo infantil: alimentação, saúde, educação, Natal ou apoio a orfanatos.',
   },
   {
     id: 't-3',
-    icon: '📊',
+    icon: 'chart',
     title: 'Prestação de contas',
     text: 'Cada doação fica registada com o seu objetivo e o orfanato escolhido, para poder ser auditada.',
   },
   {
     id: 't-4',
-    icon: '🔒',
+    icon: 'lock',
     title: 'Conta de doador',
     text: 'É preciso criar conta para doar, o que permite acompanhar e confirmar cada contribuição.',
   },

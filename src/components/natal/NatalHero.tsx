@@ -1,5 +1,7 @@
 'use client';
 
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import styles from '@/app/natal/natal.module.css';
@@ -51,9 +53,9 @@ export function NatalHero() {
       ))}
 
       <button type="button" className={`${styles.navArrow} ${styles.arrowLeft}`}
-        onClick={() => mudarSlide(-1)} aria-label="Anterior">&#10094;</button>
+        onClick={() => mudarSlide(-1)} aria-label="Anterior"><ChevronLeft aria-hidden="true" /></button>
       <button type="button" className={`${styles.navArrow} ${styles.arrowRight}`}
-        onClick={() => mudarSlide(1)} aria-label="Próximo">&#10095;</button>
+        onClick={() => mudarSlide(1)} aria-label="Próximo"><ChevronRight aria-hidden="true" /></button>
     </section>
   );
 }

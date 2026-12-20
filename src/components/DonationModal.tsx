@@ -1,5 +1,7 @@
 'use client';
 
+import { TreePine } from 'lucide-react';
+
 import { useEffect, useState, FormEvent } from 'react';
 import { submitDonation } from '@/app/actions/donations';
 import { listVerifiedOrphanages } from '@/app/actions/orphanages';
@@ -83,7 +85,7 @@ export function DonationModal({ open, onClose, accessToken, donorName, donorEmai
 
         {done ? (
           <div style={{ textAlign: 'center', padding: '12px 0' }}>
-            <div style={{ fontSize: '2.4rem' }} aria-hidden="true">🎄</div>
+            <TreePine size={40} color="var(--primary)" aria-hidden="true" />
             <h2 style={{ fontFamily: 'Georgia, serif', margin: '8px 0' }}>Obrigado!</h2>
             <div className="feedback ok">{status?.message}</div>
             <button type="button" className="btn btn-primary" style={{ marginTop: 16 }} onClick={onClose}>

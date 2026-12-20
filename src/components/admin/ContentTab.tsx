@@ -1,5 +1,7 @@
 'use client';
 
+import { IconPicker } from '../ContentIcon';
+
 import { useState } from 'react';
 import { getContentForAdmin, resetContent, saveContent } from '@/app/actions/admin';
 import { FAQ_ITEMS, NEEDS_LIST, TRANSPARENCY_ITEMS } from '@/lib/data';
@@ -77,12 +79,12 @@ function NeedsEditor({ content, onSave, onReset }: EditorProps) {
     <form onSubmit={(e) => { e.preventDefault(); onSave('needs', rows); }}>
       {rows.map((r, i) => (
         <div className={styles.row} key={i}>
-          <input className="input" style={{ minWidth: 0 }} value={r.icon} onChange={(e) => upd(i, { icon: e.target.value })} aria-label="Ícone" />
+          <IconPicker value={r.icon} onChange={(icon) => upd(i, { icon })} />
           <input className="input" style={{ minWidth: 0 }} value={r.text} onChange={(e) => upd(i, { text: e.target.value })} aria-label="Texto" />
           <button type="button" className={`${styles.btnSm} ${styles.btnDanger}`} onClick={() => setRows(rows.filter((_, idx) => idx !== i))}>Remover</button>
         </div>
       ))}
-      <button type="button" className={styles.btnSm} style={{ marginBottom: 16 }} onClick={() => setRows([...rows, { icon: '⭐', text: '' }])}>+ Adicionar necessidade</button>
+      <button type="button" className={styles.btnSm} style={{ marginBottom: 16 }} onClick={() => setRows([...rows, { icon: 'star', text: '' }])}>+ Adicionar necessidade</button>
       <div><Actions k="needs" onReset={onReset} /></div>
     </form>
   );
@@ -97,13 +99,13 @@ function TransparencyEditor({ content, onSave, onReset }: EditorProps) {
     <form onSubmit={(e) => { e.preventDefault(); onSave('transparency', rows); }}>
       {rows.map((r, i) => (
         <div className={styles.rowT} key={i}>
-          <input className="input" style={{ minWidth: 0 }} value={r.icon} onChange={(e) => upd(i, { icon: e.target.value })} aria-label="Ícone" />
+          <IconPicker value={r.icon} onChange={(icon) => upd(i, { icon })} />
           <input className="input" style={{ minWidth: 0 }} value={r.title} placeholder="Título" onChange={(e) => upd(i, { title: e.target.value })} />
           <input className="input" style={{ minWidth: 0 }} value={r.text} placeholder="Texto" onChange={(e) => upd(i, { text: e.target.value })} />
           <button type="button" className={`${styles.btnSm} ${styles.btnDanger}`} onClick={() => setRows(rows.filter((_, idx) => idx !== i))}>Remover</button>
         </div>
       ))}
-      <button type="button" className={styles.btnSm} style={{ marginBottom: 16 }} onClick={() => setRows([...rows, { id: `new-${rows.length}`, icon: '⭐', title: '', text: '' }])}>+ Adicionar item</button>
+      <button type="button" className={styles.btnSm} style={{ marginBottom: 16 }} onClick={() => setRows([...rows, { id: `new-${rows.length}`, icon: 'star', title: '', text: '' }])}>+ Adicionar item</button>
       <div><Actions k="transparency" onReset={onReset} /></div>
     </form>
   );
