@@ -1,3 +1,4 @@
+import { normalizeIcon } from '../icons';
 import type { FaqBlock, FaqItem, TransparencyItem } from '@/lib/types';
 import type { HeroContent, NeedItem } from './types';
 
@@ -29,7 +30,7 @@ export function validateNeeds(v: unknown): Checked<NeedItem[]> {
   }
   const out: NeedItem[] = [];
   for (const it of v) {
-    const icon = str((it as NeedItem)?.icon, 8);
+    const icon = normalizeIcon(str((it as NeedItem)?.icon, 8));
     const text = str((it as NeedItem)?.text, 300);
     if (!icon || !text) return { ok: false, message: 'Cada necessidade precisa de ícone e texto (máx. 300).' };
     out.push({ icon, text });
@@ -44,7 +45,7 @@ export function validateTransparency(v: unknown): Checked<TransparencyItem[]> {
   const out: TransparencyItem[] = [];
   for (let i = 0; i < v.length; i++) {
     const it = v[i] as TransparencyItem;
-    const icon = str(it?.icon, 8);
+    const icon = normalizeIcon(str(it?.icon, 8));
     const title = str(it?.title, 100);
     const text = str(it?.text, 400);
     if (!icon || !title || !text) {

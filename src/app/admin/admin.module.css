@@ -257,7 +257,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 70px 1fr auto;
+  grid-template-columns: 11rem 1fr auto;
   gap: 8px;
   margin-bottom: 8px;
   align-items: start;
@@ -265,7 +265,7 @@
 
 .rowT {
   display: grid;
-  grid-template-columns: 70px 1fr 2fr auto;
+  grid-template-columns: 11rem 1fr 2fr auto;
   gap: 8px;
   margin-bottom: 8px;
   align-items: start;

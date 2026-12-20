@@ -1,5 +1,7 @@
 'use client';
 
+import { ContentIcon } from './ContentIcon';
+
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { getBrowserSupabase } from '@/lib/supabase/client';
@@ -117,7 +119,7 @@ export function LandingPage() {
                 {(content.needs ?? NEEDS_LIST).map((item) => (
                   <div className="card need-card" key={item.text}>
                     <span className="need-icon" aria-hidden="true">
-                      {item.icon}
+                      <ContentIcon name={item.icon} />
                     </span>
                     <p>{item.text}</p>
                   </div>
@@ -151,7 +153,7 @@ export function LandingPage() {
                 {(content.transparency ?? TRANSPARENCY_ITEMS).map((item) => (
                   <div className="card need-card" key={item.id}>
                     <span className="need-icon" aria-hidden="true">
-                      {item.icon}
+                      <ContentIcon name={item.icon} />
                     </span>
                     <div>
                       <strong>{item.title}</strong>
